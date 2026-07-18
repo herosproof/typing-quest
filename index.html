@@ -569,6 +569,25 @@
   }
 
   /* ── BGM mute toggle ── */
+
+  /* ── button juice (Word Quest-style tap feedback) ── */
+  .hp-spark {
+    position:fixed; pointer-events:none; z-index:9999; font-size:15px;
+    transform:translate(-50%,-50%);
+    animation:hpSparkUp 0.55s ease-out forwards;
+    text-shadow:0 0 8px rgba(255,220,120,0.9);
+  }
+  @keyframes hpSparkUp {
+    0%   { opacity:1; transform:translate(-50%,-50%) scale(0.6); }
+    100% { opacity:0; transform:translate(-50%,-150%) scale(1.3) rotate(20deg); }
+  }
+  .hp-flash { animation:hpBtnFlash 0.28s ease-out; }
+  @keyframes hpBtnFlash {
+    0%   { filter:brightness(1.65) saturate(1.5); }
+    100% { filter:brightness(1); }
+  }
+
+  ruby rt { font-size:0.5em; opacity:0.85; }
   .bgm-toggle {
     background:none; border:none; cursor:pointer;
     font-size:0.95rem; line-height:1; padding:0; flex-shrink:0;
@@ -609,7 +628,7 @@
 
   <!-- ════ TITLE ════ -->
   <div id="screen-title">
-    <a href="https://herosproof.github.io" class="title-header" style="text-decoration:none;display:block;cursor:pointer;">
+    <a href="https://herosproof.com/" class="title-header" style="text-decoration:none;display:block;cursor:pointer;">
       <img src="logo.png" alt="Hero's Proof" class="logo-img"
            onload="document.getElementById('tq-fallback').style.display='none';"
            onerror="this.style.display='none';">
@@ -617,16 +636,16 @@
         <span class="title-emblem">⌨️</span>
         <div class="logo">HERO'S PROOF</div>
       </div>
-      <div class="subtitle">✦ Typing Quest · タイピングクエスト ✦</div>
+      <div class="subtitle">✦ Typing Quest・タイピングクエスト ✦</div>
       <div class="header-divider"></div>
     </a>
 
     <div class="instructions">
       <p class="en">👀 Look at the Japanese hint</p>
-      <p class="jp">ヒントを見て…</p>
+      <p class="jp">ヒントを<ruby>見<rt>み</rt></ruby>て…</p>
       <br>
       <p class="en">⌨️ Type the English word or phrase!</p>
-      <p class="jp">英語でタイプしよう！</p>
+      <p class="jp"><ruby>英語<rt>えいご</rt></ruby>でタイプしよう！</p>
       <br>
       <p class="en">💡 After 5 seconds, the answer appears!</p>
       <p class="jp">5びょうあとにこたえがでてくるよ！</p>
@@ -643,19 +662,19 @@
         <span class="mode-label">QUICK QUEST</span>
         <span class="mode-emoji">⚡</span>
         <div class="mode-name">Quick Quest</div>
-        <div class="mode-count">10もん / 10 words</div>
+        <div class="mode-count">10 words・10もん</div>
       </div>
       <div class="mode-card" id="mode-full" onclick="selMode('full')">
         <span class="mode-label">FULL QUEST</span>
         <span class="mode-emoji">📜</span>
         <div class="mode-name">Full Quest</div>
-        <div class="mode-count">20もん / 20 words</div>
+        <div class="mode-count">20 words・20もん</div>
       </div>
     </div>
 
-    <button class="btn-start" onclick="startGame()">▶ START / スタート</button>
-    <button class="btn-start" onclick="showScores()" style="background:linear-gradient(135deg,var(--gold-pale),var(--gold-light));border-color:var(--gold);box-shadow:0 4px 0 #a07820;color:var(--brown);">🏆 HIGH SCORES / ハイスコア</button>
-    <a href="https://herosproof.github.io" class="btn-hub">🏠 Home / ホーム</a>
+    <button class="btn-start" onclick="startGame()">▶ START・スタート</button>
+    <button class="btn-start" onclick="showScores()" style="background:linear-gradient(135deg,var(--gold-pale),var(--gold-light));border-color:var(--gold);box-shadow:0 4px 0 #a07820;color:var(--brown);">🏆 HIGH SCORES・ハイスコア</button>
+    <a href="https://herosproof.com/" class="btn-hub">🏠 Home・ホームへ</a>
   </div>
 
   <!-- ════ GAME ════ -->
@@ -685,7 +704,7 @@
       <div class="question-text" id="question-text">Type in English!</div>
       <div class="reveal-countdown" id="reveal-countdown"></div>
       <div class="answer-reveal hidden" id="answer-reveal"></div>
-      <div class="keep-typing hidden" id="keep-typing">⌨️ Keep typing! / まだタイプできるよ！✨</div>
+      <div class="keep-typing hidden" id="keep-typing">⌨️ Keep typing!・まだタイプできるよ！✨</div>
     </div>
 
     <div class="input-area">
@@ -694,13 +713,13 @@
         type="text" autocomplete="off" autocorrect="off"
         autocapitalize="off" spellcheck="false"
         enterkeyhint="done"
-        placeholder="type here... / ここにタイプ"
+        placeholder="type here...・ここにタイプ"
         onkeydown="handleKey(event)" oninput="handleInput(event)"
       />
       <div class="feedback" id="feedback"></div>
     </div>
     <div class="reset-row">
-      <button class="reset-btn" onclick="confirmResetTQ()">↺ Reset Game / ゲームをリセット</button>
+      <button class="reset-btn" onclick="confirmResetTQ()">↺ Reset Game・ゲームをリセット</button>
     </div>
   </div>
 
@@ -718,20 +737,21 @@
         <div class="star-icon" id="star3">⭐</div>
       </div>
       <div class="big-score" id="final-score">0</div>
-      <div class="score-label">points / ポイント</div>
+      <div class="score-label">points・ポイント</div>
       <div class="result-time" id="result-time"></div>
       <div class="result-newbest hidden" id="result-newbest">🌟 NEW BEST!</div>
       <div class="score-label-jp" id="result-sub"></div>
     </div>
 
     <div class="mistakes-list hidden" id="mistakes-list">
-      <h3>📖 Let's Review! / おさらいしよう！</h3>
+      <h3>📖 Let's Review!・おさらいしよう！</h3>
       <div id="mistakes-body"></div>
     </div>
 
-    <button class="btn-play-again" onclick="goTitle()">🔄 PLAY AGAIN / もういちど</button>
-    <button class="btn-play-again" onclick="showScores()" style="background:linear-gradient(135deg,var(--gold-pale),var(--gold-light));border-color:var(--gold);box-shadow:0 4px 0 #a07820;color:var(--brown);">🏆 HIGH SCORES / ハイスコア</button>
-    <a href="https://herosproof.github.io" class="btn-hub">🏠 Home / ホーム</a>
+    <button class="btn-play-again" onclick="startGame()">🔄 PLAY AGAIN・もういちど</button>
+    <button class="btn-play-again" onclick="goTitle()" style="background:linear-gradient(135deg,#efe4ff,#dcc8f5);border-color:#9060c0;box-shadow:0 4px 0 #6840a0;color:#3a2560;">🏠 Menu・メニューへ</button>
+    <button class="btn-play-again" onclick="showScores()" style="background:linear-gradient(135deg,var(--gold-pale),var(--gold-light));border-color:var(--gold);box-shadow:0 4px 0 #a07820;color:var(--brown);">🏆 HIGH SCORES・ハイスコア</button>
+    <a href="https://herosproof.com/" class="btn-hub">🏠 Home・ホームへ</a>
   </div>
 
   <!-- ════ SCORES ════ -->
@@ -744,7 +764,7 @@
         style="font-family:'Press Start 2P',monospace;font-size:0.4rem;padding:8px 14px;border-radius:50px;border:2px solid var(--gold);color:var(--gold-light);background:transparent;cursor:pointer;letter-spacing:0.06em;">📜 FULL</button>
     </div>
     <div class="score-list" id="score-list"></div>
-    <button class="btn-play-again" onclick="goTitle()">↩ Back / もどる</button>
+    <button class="btn-play-again" onclick="goTitle()">↩ Back・もどる</button>
   </div>
 
 </div><!-- /container -->
@@ -1162,13 +1182,13 @@ function loadQuestion() {
 
   const badge = document.getElementById('category-badge');
   if (q.type === 'vocab') {
-    badge.textContent = '📚 VOCABULARY / たんご';
+    badge.textContent = '📚 VOCABULARY・たんご';
     badge.className = 'category-badge cat-vocab';
   } else if (q.type === 'place') {
-    badge.textContent = '🌍 PLACE / ちめい';
+    badge.textContent = '🌍 PLACE・ちめい';
     badge.className = 'category-badge cat-place';
   } else {
-    badge.textContent = '💬 PHRASE / フレーズ';
+    badge.textContent = '💬 PHRASE・フレーズ';
     badge.className = 'category-badge cat-phrase';
   }
 
@@ -1363,15 +1383,15 @@ function endGame() {
   if (correctCount === questionCount && mistakes.length === 0) {
     stars=3; emoji='🏆'; cls='great';
     title="HERO'S PROOF!\nかんぺき！";
-    sub="Perfect! You're a true English hero! / かんぺき！ほんものの英語ヒーロー！";
+    sub="Perfect! You're a true English hero!・かんぺき！ほんものの<ruby>英語<rt>えいご</rt></ruby>ヒーロー！";
   } else if (correctCount >= Math.ceil(questionCount * 0.7)) {
     stars=2; emoji='⚔️'; cls='good';
     title="WELL DONE!\nよくできました！";
-    sub="Great effort! Keep going! / がんばったね！もっとれんしゅうしよう！";
+    sub="Great effort! Keep going!・がんばったね！もっとれんしゅうしよう！";
   } else {
     stars=1; emoji='💪'; cls='try';
     title="TRY AGAIN!\nもういちど！";
-    sub="Don't give up! / あきらめないで！できるよ！";
+    sub="Don't give up!・あきらめないで！できるよ！";
   }
 
   // Lumi image
@@ -1389,7 +1409,7 @@ function endGame() {
   const tEl = document.getElementById('result-title');
   tEl.className = 'result-title ' + cls;
   tEl.textContent = title;
-  document.getElementById('result-sub').textContent = sub;
+  document.getElementById('result-sub').innerHTML = sub;
   document.getElementById('final-score').textContent = score.toLocaleString();
   document.getElementById('result-time').textContent = '⏱️ ' + timeStr + (perfectGame ? '  ✨ Perfect!' : '');
 
@@ -1548,7 +1568,7 @@ function stopTimerWarning() {
 }
 
 function confirmResetTQ(){
-  if(confirm('Reset the game? / ゲームをリセットしますか？')){
+  if(confirm('Reset the game?・ゲームをリセットしますか？')){
     clearInterval(timerInterval);
     stopTimerWarning();
     goTitle();
@@ -1556,6 +1576,26 @@ function confirmResetTQ(){
 }
 setupBackground();
 show('screen-title');
+
+
+/* ── button juice: tap tone + sparkle + flash on every button (ES5-safe) ── */
+(function(){
+  var SEL='button, .btn, .btn-hub, .btn-start, .btn-play-again, .difficulty-card, .mode-card, .canvas-btn, .reset-btn';
+  var GLYPHS=['\u2728','\u2B50','\u2726','\uD83D\uDCAB'];
+  document.addEventListener('pointerdown',function(e){
+    var t=e.target&&e.target.closest?e.target.closest(SEL):null;
+    if(!t)return;
+    try{ if(typeof playTone==='function') playTone(600+Math.random()*180,'sine',0.05,0.15); }catch(err){}
+    t.classList.remove('hp-flash'); void t.offsetWidth; t.classList.add('hp-flash');
+    var s=document.createElement('span');
+    s.className='hp-spark';
+    s.textContent=GLYPHS[Math.floor(Math.random()*GLYPHS.length)];
+    s.style.left=(e.clientX||0)+'px';
+    s.style.top=(e.clientY||0)+'px';
+    document.body.appendChild(s);
+    setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); },600);
+  },{passive:true});
+})();
 </script>
 </body>
 </html>
