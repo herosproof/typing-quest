@@ -1204,8 +1204,11 @@ function loadQuestion() {
   startTimer();
 }
 
-function speakAnswer(text) {
+const VOICE_DEBUG=/[?&]debug=1/.test(location.search);
+function wslug(w){return String(w).toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');}
+function ttsAnswer(text) {
   if (!('speechSynthesis' in window)) return;
+  if (VOICE_DEBUG) console.log('[voice] TTS fallback:', text);
   window.speechSynthesis.cancel();
   const utter = new SpeechSynthesisUtterance(text);
   utter.lang = 'en-US';
@@ -1213,6 +1216,18 @@ function speakAnswer(text) {
   utter.pitch = 1;
   utter.volume = 0.9;
   window.speechSynthesis.speak(utter);
+}
+function speakAnswer(text) {
+  // real file first (voice/word_<slug>.mp3), TTS fallback
+  let fell = false;
+  const fall = () => { if (fell) return; fell = true; ttsAnswer(text); };
+  try {
+    const a = new Audio('voice/word_' + wslug(text) + '.mp3');
+    a.volume = 0.9;
+    a.onplay = () => { if (VOICE_DEBUG) console.log('[voice] file:', a.src); };
+    a.onerror = fall;
+    a.play().catch(fall);
+  } catch (e) { fall(); }
 }
 
 function startTimer() {
